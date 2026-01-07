@@ -59,3 +59,52 @@ const prepararReceita = () => {
 
 prepararReceita();
 console.log("Ingredientes restantes no armário:", armario);
+
+
+const btn = document.querySelector("#verificar");
+const saida = document.querySelector("#saida");
+const cozinhar = document.querySelector("#cozinhar");
+const comprar = document.querySelector("#comprar");
+
+const render = (mensagens) => {
+    saida.innerHTML = "";
+    mensagens.forEach(msg => {
+        const li = document.createElement("li");
+        li.textContent = msg;
+        saida.appendChild(li);
+    });
+}
+
+btn.addEventListener("click", () => {
+    let faltantes = verificarIngredientes(armario, receita);
+
+    if (faltantes.length > 0) {
+        render(["Ingredientes faltando: " + faltantes.join(", ")]);
+    } else {
+        render(["Receita pronta para ser preparada!"]);
+    }
+});
+
+comprar.addEventListener("click", () => {
+    let faltantes = verificarIngredientes(armario, receita);
+    
+    if (faltantes.length === 0) {
+        render(["Nenhum ingrediente faltando para comprar."]);
+        return;
+    }
+   
+    comprarIngredientes(faltantes);
+    render(["Ingredientes faltantes comprados: " + faltantes.join(", ")]);
+});
+
+cozinhar.addEventListener("click", () => {
+    let faltantes = verificarIngredientes(armario, receita);
+
+    if (faltantes.length > 0) {
+        render(["Não é possível preparar a receita. Ingredientes faltando: " + faltantes.join(", ")]);
+        return
+    };
+
+    usarIngredientes(armario, receita);
+    render(["Receita preparada com sucesso!\n\nIngredientes restantes no armário: " + armario.join(", ")]);
+});
